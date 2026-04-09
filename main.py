@@ -12,7 +12,7 @@ from utils.alert_system import trigger_alert
 from scapy.all import IP
 
 
-model_path = os.path.join("model", "cnn_model.h5")
+model_path = os.path.join("model", "ann_model.h5")
 
 model = tf.keras.models.load_model(model_path)
 
@@ -23,7 +23,7 @@ def process_packet(packet):
     if not packet.haslayer(IP):
         return
 
-    features = packet_to_features(packet).reshape(1, -1, 1)
+    features = packet_to_features(packet).reshape(1, -1)
 
     prediction = np.argmax(model.predict(features, verbose=0), axis=1)[0]
 
